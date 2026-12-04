@@ -23,6 +23,7 @@ import AdminVideos from './pages/admin/AdminVideos';
 import AdminShorts from './pages/admin/AdminShorts';
 import AdminBlogs from './pages/admin/AdminBlogs';
 import AdminCategories from './pages/admin/AdminCategories';
+import AdminAnnouncements from './pages/admin/AdminAnnouncements';
 import SliderImages from './pages/admin/SliderImages';
 import Messages from './pages/admin/Messages';
 import ProductDetailPage from './components/ProductDetailPage';
@@ -34,7 +35,9 @@ import AdminArticleForm from './components/admin/AdminArticleForm';
 import AdminBlogForm from './components/admin/AdminBlogForm';
 import RegisteredClinic from "./pages/RegisteredClinic";
 import DeliveryInfo from "./pages/DeliveryInfo";
+import LuckyDrawPage from "./pages/LuckyDrawPage";
 import ArticleDetailPage from './components/ArticleDetailPage';
+import LuckyDrawPopup from './components/LuckyDrawPopup';
 
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './routes/ProtectedRoute';
@@ -53,7 +56,7 @@ function App() {
 
   return (
     <AuthProvider>
-
+      {location.pathname === '/' && <LuckyDrawPopup />}
       {!isAdminPage && !isDetailPage && !isInfoPage && <Header />}
 
       <Routes>
@@ -69,6 +72,7 @@ function App() {
         <Route path="/articles/:slug" element={<ArticleDetailPage />} />
         <Route path="/clinic" element={<RegisteredClinic />} />
         <Route path="/delivery" element={<DeliveryInfo />} />
+        <Route path="/lucky-draw" element={<LuckyDrawPage />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:slug" element={<BlogDetailPage />} />
 
@@ -101,6 +105,7 @@ function App() {
           <Route path="/admin/blogs/new" element={<AdminBlogForm />} />
           <Route path="/admin/blogs/edit/:id" element={<AdminBlogForm />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
+          <Route path="announcements" element={<AdminAnnouncements />} />
           <Route path="slider-images" element={<SliderImages />} />
         </Route>
       </Routes>

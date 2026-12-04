@@ -516,3 +516,98 @@
     flex: 0 0 auto !important;
   }
 }
+
+/* ===== LUCKY DRAW NAVBAR BUTTON ===== */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-luckydraw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(90deg, #1b4f14 0%, #3f8e17 60%, #6db91b 100%);
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(47, 109, 31, 0.24);
+  transition: all 0.25s ease;
+}
+
+.nav-luckydraw-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(47, 109, 31, 0.34);
+}
+
+.mobile-menu-luckydraw {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #1b4f14, #3f8e17, #6db91b);
+  color: #ffffff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 992px) {
+  .nav-luckydraw-btn {
+    display: none;
+  }
+}
+
+
+/* ===== FIX HEADER LOGO & SEARCH BAR OVERLAP ===== */
+@media (min-width: 769px) {
+  .top-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-left {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-name {
+    white-space: nowrap;
+  }
+
+  .search-bar-container {
+    position: relative;
+    left: auto;
+    transform: none;
+    flex: 1;
+    min-width: 170px;
+    max-width: 400px;
+  }
+
+  .nav-right {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-luckydraw-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}

@@ -9,7 +9,8 @@ import {
     FiPlayCircle,
     FiX,
     FiTag,
-    FiImage
+    FiImage,
+    FiGift
 } from 'react-icons/fi';
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../../css/AdminSidebar.css';
@@ -28,6 +29,7 @@ function AdminSidebar({ isOpen, setIsOpen }) {
         { name: 'Videos', icon: <FiVideo />, path: '/admin/videos' },
         { name: 'Shorts', icon: <FiPlayCircle />, path: '/admin/shorts' },
         { name: 'Categories', icon: <FiTag />, path: '/admin/categories' },
+        { name: 'Announcements', icon: <FiGift />, path: '/admin/announcements' },
         { name: 'Messages', icon: <FiMessageSquare />, path: '/admin/messages' },
     ];
 

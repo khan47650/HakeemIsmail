@@ -1,22 +1,60 @@
 .admin-sidebar {
     width: 270px;
     height: 100vh;
+    height: 100dvh;
     position: fixed;
     left: 0;
     top: 0;
     background: linear-gradient(180deg, #2f6d1f 0%, #3f8e17 50%, #6db91b 100%);
-    padding: 24px 18px;
+    padding: 24px 14px 16px 18px;
     color: #fff;
     z-index: 1000;
     transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
 }
 
 .admin-sidebar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+    padding-right: 4px;
 }
+
+.admin-tabs {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 6px;
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.admin-tabs::-webkit-scrollbar {
+    width: 5px;
+}
+
+.admin-tabs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.admin-tabs::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+}
+
+.admin-tabs::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+
 
 .admin-sidebar-header h2 {
     font-size: 22px;
@@ -43,11 +81,12 @@
 
 /* 🔥 bigger tabs */
 .admin-tab {
-    width: 100%;              /* 🔥 important */
+    width: 100%;
+    flex-shrink: 0;
     background: transparent;
     border: none;
     color: #fff;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-radius: 14px;
     display: flex;
     gap: 12px;
@@ -73,7 +112,7 @@
 .admin-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0, 0, 0, 0.4);
     z-index: 999;
 }
 

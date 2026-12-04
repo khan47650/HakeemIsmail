@@ -1,0 +1,466 @@
+.ann-page {
+    padding: 10px 4px 40px;
+}
+
+.ann-loading {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b4f14;
+}
+
+/* TOP BAR */
+.ann-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.ann-heading {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1b4f14;
+    margin: 0 0 4px;
+}
+
+.ann-subheading {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+.ann-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #1b4f14, #3f8e17);
+    color: #fff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(47, 109, 31, 0.22);
+    transition: 0.25s ease;
+}
+
+.ann-edit-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* POPUP CONTROL CARD */
+.ann-control-card {
+    background: #ffffff;
+    border: 1px solid rgba(47, 109, 31, 0.16);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.ann-control-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+}
+
+.ann-control-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    background: rgba(47, 109, 31, 0.1);
+    color: #1b4f14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.ann-status-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.ann-status-row h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.ann-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.ann-status-badge.active {
+    background: #e7f6e7;
+    color: #1b4f14;
+    border: 1px solid rgba(47, 109, 31, 0.25);
+}
+
+.ann-status-badge.hidden {
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+}
+
+.ann-preview-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: #333;
+}
+
+.ann-preview-msg {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* TOGGLE SWITCH */
+.ann-switch-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.ann-switch-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1b4f14;
+}
+
+.ann-toggle-btn {
+    width: 54px;
+    height: 30px;
+    border-radius: 999px;
+    border: none;
+    background: #d1d5db;
+    padding: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.ann-toggle-btn.on {
+    background: #2f6d1f;
+}
+
+.ann-toggle-knob {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.ann-toggle-btn.on .ann-toggle-knob {
+    transform: translateX(24px);
+}
+
+/* PARTICIPANTS TABLE CARD */
+.ann-table-card {
+    background: #ffffff;
+    border: 1px solid rgba(47, 109, 31, 0.14);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.ann-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.ann-table-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1b4f14;
+    font-size: 18px;
+}
+
+.ann-table-title-wrap h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1f1f1f;
+}
+
+.ann-count-badge {
+    background: #1b4f14;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.ann-table-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ann-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 8px 14px;
+    background: #f9fafb;
+}
+
+.ann-search-box svg {
+    color: #6b7280;
+}
+
+.ann-search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    width: 210px;
+}
+
+.ann-export-btn,
+.ann-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+}
+
+.ann-export-btn {
+    background: #f0f7ee;
+    color: #1b4f14;
+    border-color: rgba(47, 109, 31, 0.25);
+}
+
+.ann-export-btn:hover {
+    background: #1b4f14;
+    color: #fff;
+}
+
+.ann-clear-btn {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.2);
+}
+
+.ann-clear-btn:hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+.ann-empty {
+    text-align: center;
+    padding: 40px 16px;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.ann-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ann-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.ann-table th {
+    text-align: left;
+    padding: 12px 14px;
+    background: #f4f8f3;
+    color: #1b4f14;
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(47, 109, 31, 0.15);
+}
+
+.ann-table td {
+    padding: 13px 14px;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.ann-table tbody tr:hover {
+    background: #fafcf9;
+}
+
+.ann-td-name {
+    font-weight: 700;
+    color: #111;
+}
+
+.ann-td-phone {
+    font-weight: 600;
+    color: #1b4f14;
+    white-space: nowrap;
+}
+
+.ann-td-address {
+    max-width: 240px;
+}
+
+.ann-delete-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    background: #fef2f2;
+    color: #dc2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ann-delete-icon-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* MODAL CHECKBOX */
+.ann-modal-checkbox-row {
+    margin-top: 4px;
+}
+
+.ann-checkbox-label {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ann-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #1b4f14;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .ann-control-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ann-search-box input {
+        width: 160px;
+    }
+}
+
+/* CONFIRMATION DIALOG */
+.ann-confirm-modal {
+    max-width: 440px !important;
+}
+
+.ann-confirm-body {
+    padding: 24px 24px 22px;
+    text-align: center;
+}
+
+.ann-confirm-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.ann-confirm-body h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.ann-confirm-body p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #4b5563;
+}
+
+.ann-confirm-actions {
+    justify-content: center !important;
+    margin-top: 0 !important;
+}
+
+.ann-danger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.24);
+    transition: 0.2s ease;
+}
+
+.ann-danger-btn:hover:not(:disabled) {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.ann-danger-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

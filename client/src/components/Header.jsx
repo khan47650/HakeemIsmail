@@ -7,7 +7,8 @@ import {
     FiUser,
     FiLogOut,
     FiGrid,
-    FiSearch
+    FiSearch,
+    FiGift
 } from 'react-icons/fi';
 import '../css/Header.css';
 import SignInDialog from './SignInDialog';
@@ -33,6 +34,20 @@ function Header() {
     const navigate = useNavigate();
     const [authDialog, setAuthDialog] = useState(null);
     const { user, logout, isAdmin } = useAuth();
+    const [showLuckyDraw, setShowLuckyDraw] = useState(false);
+
+    useEffect(() => {
+        const fetchLuckyDrawStatus = async () => {
+            try {
+                const res = await api.get("/lucky-draw/settings");
+                setShowLuckyDraw(Boolean(res.data?.showLuckyDrawPopup));
+            } catch (error) {
+                console.error("Lucky draw settings fetch error:", error);
+                setShowLuckyDraw(false);
+            }
+        };
+        fetchLuckyDrawStatus();
+    }, [location.pathname]);
 
     const isHomePage = location.pathname === '/';
 
@@ -237,6 +252,15 @@ function Header() {
                     </div>
 
                     <div className="nav-right">
+                        {showLuckyDraw && (
+                            <button
+                                type="button"
+                                className="nav-luckydraw-btn"
+                                onClick={() => navigate('/lucky-draw')}
+                            >
+                                <FiGift /> <span>Enter Our Lucky Draw</span>
+                            </button>
+                        )}
                         <div className="desktop-auth-area">
                             {!user ? (
                                 <button className="nav-signin-btn" onClick={() => setAuthDialog('signin')}>
@@ -295,6 +319,15 @@ function Header() {
                 <NavLink to="/contact" className="mobile-menu-item" onClick={closeMenu}>Contact Us</NavLink>
                 <div className="mobile-menu-divider"></div>
                 <div className="mobile-menu-auth">
+                    {showLuckyDraw && (
+                        <button
+                            type="button"
+                            className="mobile-menu-luckydraw"
+                            onClick={() => { navigate('/lucky-draw'); closeMenu(); }}
+                        >
+                            <FiGift /> Enter Our Lucky Draw
+                        </button>
+                    )}
                     {!user ? (
                         <button className="mobile-menu-signin" onClick={() => { setAuthDialog("signin"); closeMenu(); }}>Sign In</button>
                     ) : (
