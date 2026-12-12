@@ -55,6 +55,18 @@ function LuckyDrawPopup() {
 
     if (!visible || !settings) return null;
 
+    const hasUrdu = (text = "") => /[\u0600-\u06FF]/.test(text);
+
+    const popupTitle = settings.popupTitle || "🎉 Lucky Draw Announcement!";
+    const popupMessage =
+        settings.popupMessage ||
+        "Hum apne followers ko apne lucky draw mein shamil kar rahe hain aur unko special gifts denge! Agar aap bhi shamil hona chahte hain to neeche diye gaye button par click karke form fill karein.";
+    const buttonText = settings.buttonText || "Enter Lucky Draw";
+
+    const isTitleUrdu = hasUrdu(popupTitle);
+    const isMessageUrdu = hasUrdu(popupMessage);
+    const isButtonUrdu = hasUrdu(buttonText);
+
     return createPortal(
         <div className="ld-popup-overlay">
             <div
@@ -77,23 +89,29 @@ function LuckyDrawPopup() {
 
                 <span className="ld-popup-tag">Hakeem Ismail Special Offer</span>
 
-                <h2 className="ld-popup-title">
-                    {settings.popupTitle || "🎉 Lucky Draw Announcement!"}
+                <h2
+                    className={`ld-popup-title ${isTitleUrdu ? "ld-urdu-title" : ""}`}
+                    dir={isTitleUrdu ? "rtl" : "ltr"}
+                >
+                    {popupTitle}
                 </h2>
 
-                <p className="ld-popup-message">
-                    {settings.popupMessage ||
-                        "Hum apne followers ko apne lucky draw mein shamil kar rahe hain aur unko special gifts denge! Agar aap bhi shamil hona chahte hain to neeche diye gaye button par click karke form fill karein."}
+                <p
+                    className={`ld-popup-message ${isMessageUrdu ? "ld-urdu-message" : ""}`}
+                    dir={isMessageUrdu ? "rtl" : "ltr"}
+                >
+                    {popupMessage}
                 </p>
 
                 <div className="ld-popup-actions">
                     <button
                         type="button"
-                        className="ld-popup-cta-btn"
+                        className={`ld-popup-cta-btn ${isButtonUrdu ? "ld-urdu-btn" : ""}`}
+                        dir={isButtonUrdu ? "rtl" : "ltr"}
                         onClick={handleEnterDraw}
                     >
-                        <span>{settings.buttonText || "Enter Lucky Draw"}</span>
-                        <FiArrowRight />
+                        <span>{buttonText}</span>
+                        {!isButtonUrdu && <FiArrowRight />}
                     </button>
 
                     <button
@@ -101,7 +119,7 @@ function LuckyDrawPopup() {
                         className="ld-popup-later-btn"
                         onClick={handleClose}
                     >
-                       Close 
+                        Next Time
                     </button>
                 </div>
             </div>

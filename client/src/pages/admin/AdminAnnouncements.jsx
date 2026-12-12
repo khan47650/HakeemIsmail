@@ -244,7 +244,15 @@ function AdminAnnouncements() {
             return;
         }
 
-        const headers = ["Sr No", "Name", "WhatsApp Number", "Email", "Address", "Date"];
+        const headers = [
+            "Sr No",
+            "Name",
+            "WhatsApp Number",
+            "Email",
+            "Address",
+            "Product Name",
+            "Date",
+        ];
         const rows = entries.map((item, idx) => {
             const cleanAddress = (item.address || "")
                 .replace(/\r?\n|\r/g, " ")
@@ -256,6 +264,7 @@ function AdminAnnouncements() {
                 `"${(item.whatsapp || "").replace(/"/g, '""')}"`,
                 `"${(item.email || "").replace(/"/g, '""')}"`,
                 `"${cleanAddress}"`,
+                `"${(item.productName || "").replace(/"/g, '""')}"`,
                 `"${new Date(item.createdAt).toLocaleDateString("en-GB")}"`,
             ];
         });
@@ -289,7 +298,8 @@ function AdminAnnouncements() {
             item.name?.toLowerCase().includes(q) ||
             item.whatsapp?.toLowerCase().includes(q) ||
             item.email?.toLowerCase().includes(q) ||
-            item.address?.toLowerCase().includes(q)
+            item.address?.toLowerCase().includes(q) ||
+            item.productName?.toLowerCase().includes(q)
         );
     });
 
@@ -426,6 +436,7 @@ function AdminAnnouncements() {
                                     <th>WhatsApp Number</th>
                                     <th>Email</th>
                                     <th>Address</th>
+                                    <th>Product Name</th>
                                     <th>Date</th>
                                     <th>Action</th>
                                 </tr>
@@ -438,6 +449,7 @@ function AdminAnnouncements() {
                                         <td className="ann-td-phone">{item.whatsapp}</td>
                                         <td>{item.email}</td>
                                         <td className="ann-td-address">{item.address}</td>
+                                        <td>{item.productName || "-"}</td>
                                         <td>
                                             {new Date(item.createdAt).toLocaleDateString("en-GB", {
                                                 day: "2-digit",
@@ -601,7 +613,7 @@ function AdminAnnouncements() {
                                 <>
                                     <h3>Are you sure?</h3>
                                     <p>
-                                       This will permanently delete the data of all <strong>{entries.length} participants</strong>. This action cannot be undone.
+                                        This will permanently delete the data of all <strong>{entries.length} participants</strong>. This action cannot be undone.
                                     </p>
                                 </>
                             ) : (

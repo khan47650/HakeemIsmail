@@ -4,6 +4,7 @@ import {
     FiGift,
     FiUser,
     FiMapPin,
+    FiPackage,
     FiPhone,
     FiMail,
     FiCheckCircle,
@@ -21,6 +22,7 @@ function LuckyDrawPage() {
     const [formData, setFormData] = useState({
         name: "",
         address: "",
+        productName: "",
         whatsapp: "",
         email: "",
     });
@@ -52,6 +54,10 @@ function LuckyDrawPage() {
 
         if (!formData.address.trim()) {
             newErrors.address = "Address is required!";
+        }
+
+        if (!formData.productName.trim()) {
+            newErrors.productName = "Product name is required!";
         }
 
         const phoneDigits = formData.whatsapp.replace(/\D/g, "");
@@ -228,18 +234,38 @@ function LuckyDrawPage() {
                                 <label htmlFor="ld-address">
                                     <FiMapPin /> Complete Address *
                                 </label>
-                                <textarea
+                                <input
                                     id="ld-address"
+                                    type="text"
                                     name="address"
-                                    rows="3"
                                     value={formData.address}
                                     onChange={handleChange}
                                     placeholder="Enter your complete address"
-                                    className={`ld-textarea ${errors.address ? "error" : ""}`}
+                                    className={`ld-input ${errors.address ? "error" : ""}`}
                                     required
                                 />
                                 {errors.address && (
                                     <span className="ld-error-text">{errors.address}</span>
+                                )}
+                            </div>
+
+                            {/* Product Name */}
+                            <div className="ld-field-group">
+                                <label htmlFor="ld-productName">
+                                    <FiPackage /> Product Name *
+                                </label>
+                                <input
+                                    id="ld-productName"
+                                    type="text"
+                                    name="productName"
+                                    value={formData.productName}
+                                    onChange={handleChange}
+                                    placeholder="Enter the product name"
+                                    className={`ld-input ${errors.productName ? "error" : ""}`}
+                                    required
+                                />
+                                {errors.productName && (
+                                    <span className="ld-error-text">{errors.productName}</span>
                                 )}
                             </div>
 

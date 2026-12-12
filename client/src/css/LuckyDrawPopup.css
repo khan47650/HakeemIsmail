@@ -173,3 +173,41 @@
         font-size: 14.5px;
     }
 }
+
+/* ===== URDU (JAMEEL NOORI NASTALEEQ) FORMAT ===== */
+.ld-urdu-title {
+    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.85;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+}
+
+.ld-urdu-message {
+    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+    font-size: 20px;
+    line-height: 2.15;
+    letter-spacing: 0;
+    color: #263026;
+    margin-bottom: 24px;
+}
+
+.ld-urdu-btn {
+    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    padding: 10px 24px;
+}
+
+@media (max-width: 480px) {
+    .ld-urdu-title {
+        font-size: 24px;
+    }
+
+    .ld-urdu-message {
+        font-size: 18.5px;
+        line-height: 2.05;
+    }
+}
